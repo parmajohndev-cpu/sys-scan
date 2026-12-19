@@ -19,38 +19,30 @@
       (function() {
         var CDN = "https://cdn.jsdelivr.net/gh/parmajohndev-cpu/sys-scan@main";
         
-        // Patch Image API to rewrite asset URLs before Expo loads
-        var origResolve = null;
-        var patchImage = function() {
-          if (window.Image && window.Image.resolveAssetSource) {
-            origResolve = window.Image.resolveAssetSource;
-            window.Image.resolveAssetSource = function(source) {
-              if (typeof source === 'object' && source.uri) {
-                var uri = source.uri;
-                if (uri.startsWith('/assets') || uri.startsWith('./assets') || uri.startsWith('/_expo')) {
-                  source.uri = CDN + (uri.startsWith('./') ? uri.substring(2) : uri);
+        // Intercept Metro module registration to rewrite asset URIs
+        if (typeof __d === "function") {
+          var orig_d = __d;
+          __d = function(moduleId, factory, dependencies) {
+            // Get the factory source and rewrite asset URIs
+            var src = factory.toString();
+            if (src.includes("/assets/") || src.includes("/_expo/")) {
+              // Replace absolute asset paths with jsDelivr CDN URLs
+              src = src.replace(
+                /uri:\s*["\'](\/.+?)["\']/g,
+                function(match, uri) {
+                  if (uri.startsWith("/assets") || uri.startsWith("/_expo")) {
+                    return "uri:" + JSON.stringify(CDN + uri);
+                  }
+                  return match;
                 }
-              }
-              return origResolve ? origResolve(source) : source;
-            };
-            return;
-          }
-          // Try patching later if not ready
-          setTimeout(patchImage, 100);
-        };
-        
-        // Also patch fetch for any network requests
-        var origFetch = window.fetch;
-        window.fetch = function(url, opts) {
-          if (typeof url === 'string') {
-            if (url.startsWith('/assets') || url.startsWith('./assets') || url.startsWith('/_expo')) {
-              url = CDN + (url.startsWith('./') ? url.substring(2) : url);
+              );
+              // Re-create the factory function from the modified source
+              var newFactory = eval("(function(moduleId, module, exports, require, resolve, console, define, bundle) {" + src + "})");
+              return orig_d(moduleId, newFactory, dependencies);
             }
-          }
-          return origFetch(url, opts);
-        };
-        
-        setTimeout(patchImage, 50);
+            return orig_d(moduleId, factory, dependencies);
+          };
+        }
       })();
     </script>
 
