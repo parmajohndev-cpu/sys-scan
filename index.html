@@ -14,6 +14,51 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-    <script src="./_expo/static/js/web/entry-modified.js" defer></script>
+
+    <script>
+      (function() {
+        var CDN = "https://cdn.jsdelivr.net/gh/parmajohndev-cpu/sys-scan@main";
+        
+        // Intercept all element creation to rewrite src/href attributes
+        var origCreate = document.createElement.bind(document);
+        document.createElement = function(tag, opts) {
+          var el = origCreate(tag, opts);
+          
+          // Patch setAttribute for common attributes
+          var origAttr = el.setAttribute.bind(el);
+          el.setAttribute = function(name, value) {
+            if (typeof value === "string") {
+              if (name === "src" || name === "href" || name === "data-src") {
+                if (value.startsWith("/assets") || value.startsWith("./assets") || value.startsWith("/_expo") || value.startsWith("./_expo")) {
+                  value = CDN + (value.startsWith("./") ? value.slice(2) : value);
+                }
+              }
+            }
+            return origAttr(name, value);
+          };
+          
+          // Patch property setters for img/audio/video sources
+          if (["IMG", "AUDIO", "VIDEO", "SOURCE"].indexOf(el.tagName) !== -1) {
+            var origSrcDesc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "src");
+            if (origSrcDesc && origSrcDesc.set) {
+              var origSrcSet = origSrcDesc.set;
+              Object.defineProperty(el, "src", {
+                set: function(v) {
+                  if (typeof v === "string" && (v.startsWith("/assets") || v.startsWith("./assets") || v.startsWith("/_expo") || v.startsWith("./_expo"))) {
+                    v = CDN + (v.startsWith("./") ? v.slice(2) : v);
+                  }
+                  return origSrcSet.call(this, v);
+                },
+                configurable: true
+              });
+            }
+          }
+          
+          return el;
+        };
+      })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/gh/parmajohndev-cpu/sys-scan@main/_expo/static/js/web/entry-4945e4602fcda75ab99347c852b0cc34.js" defer></script>
   </body>
 </html>
