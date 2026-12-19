@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Native
+ios/
+android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-meta/
+
+# Database
+*.db
+
+# Env
+.env*
+.env.local
+
+# Debug
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+.tmp_setup_key.js
+*.tmp
+
+# Setup helper
+scripts/.tmp*
+.vercel

@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "SYS.SCAN",
+    "slug": "sys-scan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "sys-scan",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0a"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "SYS.SCAN needs camera access to identify physical media (vinyl, CDs, cassettes, VHS, DVDs).",
+        "NSMicrophoneUsageDescription": "Optional — used for augmented media scanning."
+      },
+      "bundleIdentifier": "com.sys.scan"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "backgroundColor": "#0a0a0a"
+      },
+      "package": "com.sys.scan",
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-secure-store",
+      "expo-image-manipulator"
+    ]
+  }
+}
