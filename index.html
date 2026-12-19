@@ -15,29 +15,42 @@
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
 
-    <!-- Asset resolver: rewrite local asset paths to jsDelivr -->
     <script>
       (function() {
-        // Before the app loads, intercept asset resolution
-        // The Expo runtime uses require() for assets; we patch the fetch/XMLHttpRequest
-        // to rewrite asset URLs to jsDelivr
+        var CDN = "https://cdn.jsdelivr.net/gh/parmajohndev-cpu/sys-scan@main";
         
-        var REPO = 'parmajohndev-cpu/sys-scan';
-        var CDN = 'https://cdn.jsdelivr.net/gh/' + REPO + '@main';
+        // Patch Image API to rewrite asset URLs before Expo loads
+        var origResolve = null;
+        var patchImage = function() {
+          if (window.Image && window.Image.resolveAssetSource) {
+            origResolve = window.Image.resolveAssetSource;
+            window.Image.resolveAssetSource = function(source) {
+              if (typeof source === 'object' && source.uri) {
+                var uri = source.uri;
+                if (uri.startsWith('/assets') || uri.startsWith('./assets') || uri.startsWith('/_expo')) {
+                  source.uri = CDN + (uri.startsWith('./') ? uri.substring(2) : uri);
+                }
+              }
+              return origResolve ? origResolve(source) : source;
+            };
+            return;
+          }
+          // Try patching later if not ready
+          setTimeout(patchImage, 100);
+        };
         
-        // Patch fetch to rewrite asset URLs
+        // Also patch fetch for any network requests
         var origFetch = window.fetch;
         window.fetch = function(url, opts) {
           if (typeof url === 'string') {
-            // Rewrite relative asset paths to jsDelivr
-            if (url.startsWith('./') && (url.includes('assets/') || url.includes('_expo/'))) {
-              url = CDN + url.substring(2);
-            } else if (url.startsWith('/assets/') || url.startsWith('/_expo/')) {
-              url = CDN + url;
+            if (url.startsWith('/assets') || url.startsWith('./assets') || url.startsWith('/_expo')) {
+              url = CDN + (url.startsWith('./') ? url.substring(2) : url);
             }
           }
           return origFetch(url, opts);
         };
+        
+        setTimeout(patchImage, 50);
       })();
     </script>
 
