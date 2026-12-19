@@ -14,38 +14,6 @@
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-
-    <script>
-      (function() {
-        var CDN = "https://cdn.jsdelivr.net/gh/parmajohndev-cpu/sys-scan@main";
-        
-        // Intercept Metro module registration to rewrite asset URIs
-        if (typeof __d === "function") {
-          var orig_d = __d;
-          __d = function(moduleId, factory, dependencies) {
-            // Get the factory source and rewrite asset URIs
-            var src = factory.toString();
-            if (src.includes("/assets/") || src.includes("/_expo/")) {
-              // Replace absolute asset paths with jsDelivr CDN URLs
-              src = src.replace(
-                /uri:\s*["\'](\/.+?)["\']/g,
-                function(match, uri) {
-                  if (uri.startsWith("/assets") || uri.startsWith("/_expo")) {
-                    return "uri:" + JSON.stringify(CDN + uri);
-                  }
-                  return match;
-                }
-              );
-              // Re-create the factory function from the modified source
-              var newFactory = eval("(function(moduleId, module, exports, require, resolve, console, define, bundle) {" + src + "})");
-              return orig_d(moduleId, newFactory, dependencies);
-            }
-            return orig_d(moduleId, factory, dependencies);
-          };
-        }
-      })();
-    </script>
-
-    <script src="https://cdn.jsdelivr.net/gh/parmajohndev-cpu/sys-scan@main/_expo/static/js/web/entry-4945e4602fcda75ab99347c852b0cc34.js" defer></script>
+    <script src="./_expo/static/js/web/entry-modified.js" defer></script>
   </body>
 </html>
