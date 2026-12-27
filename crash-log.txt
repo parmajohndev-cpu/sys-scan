@@ -1,0 +1,3 @@
+npm notice run sys.scan@1.0.0 npx
+npm notice run 'expo' start --lan --no-ansi
+unknown or unexpected option: --no-ansi
