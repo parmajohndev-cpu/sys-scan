@@ -8,7 +8,7 @@ __d(function(g,r,i,a,m,e,d){r(d[0]);var n=r(d[1]);(0,r(d[2]).renderRootComponent
 __d(function(g,r,i,a,m,e,d){r(d[0]),r(d[1]),r(d[2]),r(d[3]),r(d[4])},2,[3,4,5,10,11]);
 __d(function(g,r,i,a,m,e,d){},3,[]);
 __d(function(g,r,i,a,m,e,d){},4,[]);
-__d(function(g,r,i,a,m,e,d){var _=r(d[0]);g[`${g.__METRO_GLOBAL_PREFIX__??''}__loadBundleAsync`]=(0,_.buildAsyncRequire)()},5,[6]);
+__d(function(g,r,i,a,m,e,d){var _=r(d[0]);g[`${g.__METRO_GLOBAL_PREFIX__??''}__loadBundleAsync`]=function(){return Promise.resolve(null)}()},5,[6]);
 __d(function(g,r,i,a,m,e,d){Object.defineProperty(e,"__esModule",{value:!0}),e.buildAsyncRequire=function(){const t=new Map;return async function(c){if(t.has(c))return t.get(c);const u=(0,n.loadBundleAsync)(c).catch(n=>{throw t.delete(c),n});return t.set(c,u),u}};var n=r(d[0])},6,[7]);
 __d(function(g,r,i,a,m,e,d){Object.defineProperty(e,"__esModule",{value:!0}),e.loadBundleAsync=async function(l){const u=(0,n.buildUrlForBundle)(l);return(0,c.fetchThenEvalAsync)(u)};var n=r(d[0]),c=r(d[1])},7,[8,9]);
 __d(function(g,r,i,a,m,e,d){Object.defineProperty(e,"__esModule",{value:!0}),e.buildUrlForBundle=function(t){if(t.match(/^https?:\/\//))return t;if(void 0!==window.ReactNativeWebView)return t;return'/'+t.replace(/^\/+/,'')}},8,[]);
